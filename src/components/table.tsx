@@ -6,19 +6,21 @@ import dayjs from 'dayjs';
 import SearchInput from "./searchinput";
 import { TableSort } from "./tableSort";
 import Link from "next/link";
+import Pagination from "./pagination";
 
 const HEADERS = ['Avatar', 'Name', 'Website', 'Created', 'Edit']
 
 interface ITable {
-    data: User[]
+    data: User[],
+    totalPages: number
 }
 
 
-const Table = ({data}: ITable) =>{
+const Table = ({data, totalPages}: ITable) =>{
     
 
     return (
-    <div>
+    <div>  
         <div className="flex justify-between flex-wrap gap-4">
             <SearchInput className="w-full  md:max-w-[420px]"/>     
             <div className="flex gap-4 items-center">       
@@ -27,6 +29,9 @@ const Table = ({data}: ITable) =>{
                 <Button variant="primary" label="Create Patient"></Button>
                 </Link>
             </div>
+        </div>
+        <div className="flex justify-center">
+            <Pagination totalPages={totalPages} ></Pagination>
         </div>
     <div className="relative overflow-x-auto mt-8">
         {data.length > 0 ?
@@ -72,7 +77,9 @@ const Table = ({data}: ITable) =>{
                     {dayjs(r.createdAt).format('YYYY-MM-DD')}
                 </td>
                 <td className="px-6 py-4">
-                    <Button label="Edit" icon={<FiEdit2/>} />
+                    <Link href={'/' + r.id + '/edit'}>
+                        <Button label="Edit" icon={<FiEdit2/>} />
+                    </Link>
                 </td>
             </tr>
             ))}
