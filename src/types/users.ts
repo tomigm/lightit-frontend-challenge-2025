@@ -3,9 +3,8 @@ export interface User {
   name: string;
   avatar?: string;
   website?: string;
-  phone?: string;
   createdAt?: string;
-  updatedAt?: string;
+    description?: string
 }
 
 export interface PaginatedUsers {
