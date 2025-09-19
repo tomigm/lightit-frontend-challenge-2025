@@ -63,43 +63,38 @@ export async function createUser(formData: FormData): Promise<formStatus>  {
 }
 
 // Use Zod to update the expected types
-const UpdateUser = FormSchema.omit({ id: true, date: true });
+const UpdateUser = FormSchema.omit({ id: true });
 
 // ...
 
 export async function updateUser(id: string, formData: FormData) {
-
-
+    
     try {
         const parsedFormData = UpdateUser.parse({
             name: formData.get('name'),
             avatar: formData.get('avatar'),
-            description: formData.get('status'),
-            website: formData.get('status')
+            description: formData.get('description'),
+            website: formData.get('website')
         });
 
 
-         const res = await fetch(BASE_URL, {
+         const res = await fetch(BASE_URL + '/' + id, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(parsedFormData),
     });
 
     if (!res.ok) {
-      throw new Error(`Failed to create user (status ${res.status})`);
+      return {error: true, message: 'There was an error creating the patient, try again please' }
     }
 
     const updatedUser = await res.json();
-    return updatedUser as User & { id: string }; 
+    return {error: false, message: `Patient ${updatedUser.name} succesfully updated!` } 
     } catch (error) {
         if (error instanceof z.ZodError) {
-            console.error(error);
+           return {error: true, message: `Validation error: ${error}`} 
         } else {
-            console.error("An unexpected error occurred:", error);
+            return {error: true, message: `An unexpected error occurred: ${error}`}
         }
-    }finally {
-           revalidatePath('/dashboard/invoices');
-    redirect('/dashboard/invoices');
     }
-
 }
