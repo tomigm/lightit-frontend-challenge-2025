@@ -28,14 +28,15 @@ const SearchInput = ({
     <div className={cn(`relative`, className)}>
       <input
         type="text"
-        className="shadow-input py-4 pl-12 pr-5 w-full rounded-sm bg-white dark:bg-dark-elements placeholder:text-light-input"
+        className="shadow-input py-4 pl-12 pr-5 w-full rounded-sm dark:text-white text-light-text bg-white dark:bg-dark-elements placeholder:text-light-input"
         {...props}
         onChange={(e) => {
           handleSearch(e.target.value);
         }}
-        defaultValue={searchParams.get('query')?.toString()}
+        placeholder="John Doe..."
+        defaultValue={searchParams.get('q')?.toString()}
       ></input>
-      <FiSearch className="absolute top-1/2 -translate-y-1/2 left-5"></FiSearch>
+      <FiSearch className="absolute top-1/2 -translate-y-1/2 left-5 stroke-light-text dark:stroke-white"></FiSearch>
     </div>
   );
 };

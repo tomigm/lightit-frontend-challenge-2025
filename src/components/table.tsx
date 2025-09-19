@@ -1,11 +1,11 @@
-'use client'
-
-import { useRouter } from 'next/navigation'
-import { FiEdit2 } from "react-icons/fi";
+import { FiAlertCircle, FiEdit2 } from "react-icons/fi";
 import Button from './button';
 import { User } from '@/types/users';
 import ImageFallback from './imageFallback';
 import dayjs from 'dayjs';
+import SearchInput from "./searchinput";
+import { TableSort } from "./tableSort";
+import Link from "next/link";
 
 const HEADERS = ['Avatar', 'Name', 'Website', 'Created', 'Edit']
 
@@ -16,11 +16,21 @@ interface ITable {
 
 const Table = ({data}: ITable) =>{
     
-      const router = useRouter();
 
     return (
-    <div className="relative overflow-x-auto">
-    <table className="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
+    <div>
+        <div className="flex justify-between flex-wrap gap-4">
+            <SearchInput className="w-full  md:max-w-[420px]"/>     
+            <div className="flex gap-4 items-center">       
+                <TableSort/>
+                <Link href={'/create-user'}>
+                <Button variant="primary" label="Create Patient"></Button>
+                </Link>
+            </div>
+        </div>
+    <div className="relative overflow-x-auto mt-8">
+        {data.length > 0 ?
+         <table className="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
         <thead className="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-dark-elements dark:text-gray-400">
             <tr>
                 {HEADERS.map((r, i) => (
@@ -30,7 +40,7 @@ const Table = ({data}: ITable) =>{
                 ))}
             </tr>
         </thead>
-        <tbody>
+        <tbody className="text-light-text dark:text-white">
             
             
                 {data.map((r) => (
@@ -52,9 +62,9 @@ const Table = ({data}: ITable) =>{
                 </td>
                 <td className="px-6 py-4">
                      {r.website ? 
-                     <a className="text-primary after:content-['_↗']" href={r.website} rel="noopener noreferrer" target="_blank" >Visit Site</a> 
+                     <a className="text-primary  after:content-['_↗']" href={r.website} rel="noopener noreferrer" target="_blank" >Visit Site</a> 
                      :
-                     <a className="text-light-text dark:text-dark-elements"> ― </a>
+                     <a className="text-light-text dark:text-white"> ― </a>
                      }
                      
                 </td>
@@ -70,6 +80,14 @@ const Table = ({data}: ITable) =>{
             
         </tbody>
     </table>
+    :
+    <div className="text-light-text dark:text-white w-full flex flex-col justify-center items-center gap-4">
+        <FiAlertCircle size={24} />
+        No data
+    </div>
+    }
+   
+</div>
 </div>
 );
 }
