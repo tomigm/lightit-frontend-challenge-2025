@@ -1,0 +1,1 @@
+# lightit-frontend-challenge-2025
