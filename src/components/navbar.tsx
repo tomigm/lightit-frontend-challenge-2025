@@ -1,6 +1,5 @@
 import Link from "next/link";
 import ToggleDarkmode from "./toggleDarkmode";
-import Image from 'next/image'
 
 const Navbar = () => (
     <div className="z-50 w-full fixed bg-white  dark:bg-dark-elements  flex align-middle justify-center py-6 px-6 md:px-24">

@@ -82,13 +82,13 @@ export const TableSort = ({
         aria-label={ariaLabel}
         aria-haspopup="listbox"
         className={cn(
-          "relative rounded-sm py-3 px-4 shadow-input",
+          "relative rounded-sm py-3 px-4 shadow-input w-full" ,
           "bg-white text-light-text dark:bg-dark-elements dark:text-white"
         )}
       >
         <button
           type="button"
-          className="flex min-w-40 items-center justify-between gap-4"
+          className="flex w-full min-w-40 items-center justify-between gap-4"
           onClick={() => setIsOpen((v) => !v)}
         >
           <span>{selectedOptionLabel}</span>

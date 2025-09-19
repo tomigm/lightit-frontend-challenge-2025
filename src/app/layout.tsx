@@ -30,7 +30,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-     <html suppressHydrationWarning lang="en" className={`${inter.className} bg-light-background dark:bg-dark-background `}>
+     <html suppressHydrationWarning lang="en" className={`${inter.className} bg-light-background dark:bg-dark-background pb-20`}>
    
     <body className="antialiased ">
        <ThemeProvider

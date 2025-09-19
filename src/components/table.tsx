@@ -22,15 +22,15 @@ const Table = ({data, totalPages}: ITable) =>{
     return (
     <div>  
         <div className="flex justify-between flex-wrap gap-4">
-            <SearchInput className="w-full  md:max-w-[420px]"/>     
-            <div className="flex gap-4 items-center">       
-                <TableSort/>
-                <Link href={'/create-user'}>
-                <Button variant="primary" label="Create Patient"></Button>
+            <SearchInput className="w-full md:max-w-[280px] "/>     
+            <div className="flex gap-4 items-center flex-wrap md:flex-nowrap flex-1 md:flex-0">       
+                <TableSort className="flex-1"/>
+                <Link href={'/create-user'} className="min-w-full md:min-w-38">
+                <Button  className="w-full " variant="primary" label="Create Patient"></Button>
                 </Link>
             </div>
         </div>
-        <div className="flex justify-center">
+        <div className="flex pt-8 justify-center">
             <Pagination totalPages={totalPages} ></Pagination>
         </div>
     <div className="relative overflow-x-auto mt-8">
@@ -94,6 +94,9 @@ const Table = ({data, totalPages}: ITable) =>{
     </div>
     }
    
+</div>
+<div className="flex pt-8 justify-center">
+    <Pagination totalPages={totalPages} ></Pagination>
 </div>
 </div>
 );
