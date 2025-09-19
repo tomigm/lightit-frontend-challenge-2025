@@ -1,4 +1,3 @@
-import Pagination from "@/components/pagination";
 import { TableSkeleton } from "@/components/skeletons";
 import Table from "@/components/table";
 import { fetchFilteredUsers } from "@/lib/data";

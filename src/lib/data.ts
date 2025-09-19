@@ -15,7 +15,7 @@ export interface FetchUsersResult {
   totalPages: number;
 }
 async function getTotalItems(baseUrl: string): Promise<number> {
-  const res = await fetch(`${baseUrl}?page=1&limit=1`, {
+  const res = await fetch(`${baseUrl}`, {
     headers: { "content-type": "application/json" },
   });
 
@@ -41,12 +41,12 @@ export async function fetchFilteredUsers(
 
   try {
     const res = await fetch(url.toString());
-    if (!res.ok) throw new Error("Failed to fetch users");
+    if (!res.ok) return { users: [], totalPages: 1 };
 
     const users: User[] = await res.json();
     const totalItems = await getTotalItems(base.toString());
     const totalPages = Math.max(1, Math.ceil(totalItems / ITEMS_PER_PAGE));
-
+    
     return { users, totalPages };
   } catch (e) {
     console.error("Database Error:", e);
@@ -62,47 +62,21 @@ export async function fetchSingleUser(
   url.searchParams.set("id", String(id));
 
   if (!id) {
-    throw new Error("No id provided");    
+    return null;
   }
    
   try {
      const res = await fetch(url.toString());
     if (!res.ok) {
-      throw new Error("User don't exist in database");    
+      return null;    
     }
 
 
     const users: User[] = await res.json();
     return users[0] 
   } catch (error) {
-        throw new Error("Error fetching data");  
+        return null;  
 
   }
 }
 
-
-
-export async function fetchPages(
-    id: string, 
-) {
-  const url = new URL(BASE_URL);
-  url.searchParams.set("id", String(id));
-
-  if (!id) {
-    throw new Error("No id provided");    
-  }
-   
-  try {
-     const res = await fetch(url.toString());
-    if (!res.ok) {
-      throw new Error("User don't exist in database");    
-    }
-
-
-    const users: User[] = await res.json();
-    return users[0] 
-  } catch (error) {
-        throw new Error("Error fetching data");  
-
-  }
-}
