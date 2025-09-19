@@ -2,7 +2,7 @@ export interface User {
   id: string;
   name: string;
   avatar?: string;
-  email?: string;
+  website?: string;
   phone?: string;
   createdAt?: string;
   updatedAt?: string;
