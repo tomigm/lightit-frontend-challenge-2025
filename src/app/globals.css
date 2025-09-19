@@ -1,0 +1,43 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #ffffff;
+  --foreground: #1d212f;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@theme {
+  --color-dark-borders: hsl(228, 22%, 30%);
+  --color-dark-elements: hsl(228, 23%, 25%);
+  --color-dark-background: hsl(227, 24%, 15%);
+  --color-light-text: 	hsl(230, 24%, 15%);
+  --color-light-input: hsl(0, 0%, 52%);
+  --color-light-background: hsl(0, 0%, 98%);
+  --color-light-elements: hsl(0, 0%, 100%);
+  --font-family-inter: Inter, sans-serif;
+  --shadow-card: 0px 4px 20px 0px #0000001A;
+  --shadow-input: 0px 0px 8px 0px #00000026;
+  --color-primary: hsl(255, 95%, 57%);
+  --color-secondary: hsl(67, 72%, 50%)
+}
+
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #ffffff;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
