@@ -27,7 +27,7 @@ async function getTotalItems(baseUrl: string): Promise<number> {
 }
 
 export async function fetchFilteredUsers(
-  currentPage: number,
+  currentPage: string,
   { query, sortBy, order }: FetchUsersOptions
 ): Promise<FetchUsersResult> {
   const base = new URL(BASE_URL);
