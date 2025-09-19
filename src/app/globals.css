@@ -26,6 +26,7 @@
   --shadow-card: 0px 4px 20px 0px #0000001A;
   --shadow-input: 0px 0px 8px 0px #00000026;
   --color-primary: hsl(255, 95%, 57%);
+  --color-primary-hover: hsl(259, 100%, 58%);
   --color-secondary: hsl(67, 72%, 50%)
 }
 
